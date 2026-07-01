@@ -1,18 +1,30 @@
 let Tasker = {
-    construct:function(){
-        this.selectElements();
-        this.bindEvents();
-        this.scanList();
-            this.updateTaskCount();
-    },
+   construct:function(){
+    this.selectElements();
+    this.bindEvents();
+    this.scanList();
+    this.updateTaskCount();
+    this.scrollAnimation();
+},
     selectElements: function(){
         this.taskInput = document.getElementById("task-input");
         this.taskList =document.getElementById("lists");
         this.task = this.taskList.children;
         this.btn = document.getElementById("add-task");
 this.errorM = document.getElementById("error");
+this.successM = document.getElementById("success");
 this.taskCount = document.getElementById("task-count");
-this.clearBtn = document.getElementById("clear-all");    },
+this.clearBtn = document.getElementById("clear-all");
+this.num1 = document.getElementById("num1");
+this.num2 = document.getElementById("num2");
+this.operator = document.getElementById("operator");
+this.calculateBtn = document.getElementById("calculate-btn");
+this.result = document.getElementById("result"); 
+this.nameInput = document.getElementById("name");
+this.emailInput = document.getElementById("email");
+this.passwordInput = document.getElementById("password");
+this.submitFormBtn = document.getElementById("submit-form");
+this.formMessage = document.getElementById("form-message");   },
     bulidTask: function(){
         let taskItem, taskcheck, taskBtn, taskValue, taskTrash;
         taskItem = document.createElement("li");
@@ -49,6 +61,25 @@ this.clearBtn = document.getElementById("clear-all");    },
     this.errorM.style.display = "none";
 
     this.taskInput.style.border = "1px solid #ccc";
+    for(let i = 0; i < this.task.length; i++){
+
+    let oldTask = this.task[i].childNodes[1].nodeValue.trim();
+
+    if(oldTask.toLowerCase() === taskValue.toLowerCase()){
+
+        this.errorM.innerHTML = "Task already exists!";
+
+        this.error();
+
+        this.taskInput.focus();
+
+        return;
+
+    }
+
+}
+
+this.errorM.innerHTML = "Please write something!";
 
     if(taskValue === ""){
 
@@ -64,6 +95,13 @@ this.clearBtn = document.getElementById("clear-all");    },
     this.taskInput.value = taskValue;
 
     this.bulidTask();
+    this.successM.style.display = "block";
+
+setTimeout(() => {
+    this.successM.style.display = "none";
+}, 2000);
+    this.errorM.style.display = "none";
+this.taskInput.style.border = "1px solid #ccc";
 
     this.taskInput.value = "";
 
@@ -93,7 +131,7 @@ this.clearBtn = document.getElementById("clear-all");    },
         this.errorM.style.display = "none";
         this.taskInput.style.border = "1px solid #ccc";
     });
-
+    this.calculateBtn.addEventListener("click", this.calculate.bind(this));this.submitFormBtn.addEventListener("click", this.validateForm.bind(this));
 },
     
     scanList:function(){
@@ -147,8 +185,102 @@ clearAll: function(){
     this.updateTaskCount();
 
 },
+calculate: function(){
+
+    let num1 = Number(this.num1.value);
+    let num2 = Number(this.num2.value);
+    let operator = this.operator.value;
+    let answer;
+
+    if(operator === "+"){
+        answer = num1 + num2;
+    }
+    else if(operator === "-"){
+        answer = num1 - num2;
+    }
+    else if(operator === "*"){
+        answer = num1 * num2;
+    }
+    else if(operator === "/"){
+
+        if(num2 === 0){
+            this.result.innerHTML = "Result: Cannot divide by zero";
+            return;
+        }
+
+        answer = num1 / num2;
+    }
+
+    this.result.innerHTML = "Result: " + answer;
+
+},
+validateForm: function(){
+
+    let name = this.nameInput.value.trim();
+    let email = this.emailInput.value.trim();
+    let password = this.passwordInput.value.trim();
+
+    if(name === ""){
+
+        this.formMessage.innerHTML = "Please enter your name";
+        this.formMessage.style.color = "red";
+        return;
+
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if(!email.match(emailPattern)){
+
+        this.formMessage.innerHTML = "Please enter a valid email";
+        this.formMessage.style.color = "red";
+        return;
+
+    }
+
+    if(password.length < 8){
+
+        this.formMessage.innerHTML = "Password must be at least 8 characters";
+        this.formMessage.style.color = "red";
+        return;
+
+    }
+
+    this.formMessage.innerHTML = "Form submitted successfully!";
+    this.formMessage.style.color = "green";
+
+    this.nameInput.value = "";
+    this.emailInput.value = "";
+    this.passwordInput.value = "";
+
+},
+scrollAnimation: function(){
+
+    const sections = document.querySelectorAll(".scroll-section");
+
+    const observer = new IntersectionObserver((entries)=>{
+
+        entries.forEach(entry=>{
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("show");
+
+            }
+
+        });
+
+    },{
+        threshold:0.2
+    });
+
+    sections.forEach(section=>{
+        observer.observe(section);
+    });
+
+},
     incompleteTask: function(taskItem){
         taskItem.className = "task";
     }
 };
-Tasker.construct(); 
+ 

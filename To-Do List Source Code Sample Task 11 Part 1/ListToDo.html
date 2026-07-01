@@ -9,12 +9,15 @@
     <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js"></script>
 </head>
 <body onload="Tasker.construct();">
-   <section id="ListToDo">
+  <section id="ListToDo" class="scroll-section">
 
     <h1>My To-Do List</h1>
     <p class="subtitle">Stay organized and complete your daily tasks.</p>
     <p id="task-count">Tasks: 0</p>
 <div class="error" id="error">Please write something!</div>
+<div class="success" id="success">
+    Successfully Added!
+</div>
         <div class="list-todo">
             <div class="input">
                 <input type="text" name="task" id="task-input" placeholder="Add a new task...">
@@ -27,7 +30,49 @@
             <button id="clear-all">Clear All</button>
         </div>
     </section>
-    
+  <section id="calculator" class="scroll-section">
+
+    <h2>Calculator</h2>
+
+    <div class="calculator-box">
+
+        <input type="number" id="num1" placeholder="First Number">
+
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+
+        <input type="number" id="num2" placeholder="Second Number">
+
+        <button id="calculate-btn">Calculate</button>
+
+        <h3 id="result">Result: 0</h3>
+
+    </div>
+
+</section>
+<section id="form-validation" class="scroll-section">
+
+    <h2>Form Validation</h2>
+
+    <div class="form-box">
+
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <input type="password" id="password" placeholder="Enter your password">
+
+        <button id="submit-form">Submit</button>
+
+        <p id="form-message"></p>
+
+    </div>
+
+</section>
 <script src="ListToDo.js"></script>
 </body>
 </html>

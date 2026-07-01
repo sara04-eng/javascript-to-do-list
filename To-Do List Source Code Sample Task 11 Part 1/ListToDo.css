@@ -177,3 +177,136 @@ h1{
     box-shadow: 0 8px 18px rgba(0,0,0,.15);
 
 }
+.success{
+    display: none;
+    width: 300px;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 18px;
+    border-radius: 8px;
+
+  }
+  /* Calculator */
+
+#calculator{
+    width:450px;
+    margin:60px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+#calculator h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#2c3e50;
+}
+
+.calculator-box{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.calculator-box input,
+.calculator-box select{
+    padding:12px;
+    font-size:18px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+#calculate-btn{
+    padding:12px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#calculate-btn:hover{
+    background:#388e3c;
+}
+
+#result{
+    text-align:center;
+    color:#4CAF50;
+}
+/* Form Validation */
+
+#form-validation{
+    width:450px;
+    margin:60px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+#form-validation h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:20px;
+}
+
+.form-box{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.form-box input{
+    padding:12px;
+    font-size:18px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+#submit-form{
+    padding:12px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+#submit-form:hover{
+    background:#388e3c;
+}
+
+#form-message{
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+}
+/* Scroll Animation */
+
+.scroll-section{
+
+    opacity: 0;
+
+    transform: translateY(50px);
+
+    transition: all .8s ease;
+
+}
+
+.scroll-section.show{
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
